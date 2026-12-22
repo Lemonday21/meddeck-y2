@@ -3,8 +3,8 @@
   "short_name": "MedDeck 본2",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f2137",
-  "theme_color": "#0f2137",
+  "background_color": "#2c241e",
+  "theme_color": "#2c241e",
   "icons": [
     {
       "src": "./icon-192.png",
