@@ -4943,9 +4943,13 @@ p { margin: 0; }
       return `
         ${gnote ? `
           <div class="guideline-callout">
-            <h4>⚠ 교내시험 기준 vs 현행 임상 가이드라인 구분</h4>
-            ${gnote.school_standard ? `<div class="guideline-row"><strong>[교내시험·출제 당시 기준]</strong> ${renderRichText(gnote.school_standard)}</div>` : ""}
-            ${gnote.clinical_standard ? `<div class="guideline-row"><strong>[현행 임상 기준]</strong> ${renderRichText(gnote.clinical_standard)}</div>` : ""}
+            <h4>⚠ 교내시험 기준 · 현행 임상 가이드라인 및 문항 참고</h4>
+            ${typeof gnote === "string"
+              ? `<div class="guideline-row">${renderRichText(gnote)}</div>`
+              : `
+                ${gnote.school_standard ? `<div class="guideline-row"><strong>[교내시험·출제 당시 기준]</strong> ${renderRichText(gnote.school_standard)}</div>` : ""}
+                ${gnote.clinical_standard ? `<div class="guideline-row"><strong>[현행 임상 기준]</strong> ${renderRichText(gnote.clinical_standard)}</div>` : ""}
+              `}
           </div>
         ` : ""}
 
@@ -7075,7 +7079,7 @@ p { margin: 0; }
   }
 
 
-  const DATA_ENC_URL = "./data.enc?v=a5cf550aa8";
+  const DATA_ENC_URL = "./data.enc?v=d71b7a59f2";
   const DEVICE_KEY_STORAGE = "meddeck_y2_device_key_v1";
   let cachedEncBytes = null;
 
