@@ -2008,6 +2008,570 @@ p { margin: 0; }
 .dash-apple .da-notice .da-link { flex-shrink: 0; }
 .dash-apple .da-title, .dash-apple .da-subtitle, .dash-apple .da-notice-title { word-break: keep-all; }
 
+/* =========================================================
+   Question Bank (#bank) — minimal, Apple-like. Scoped to
+   .bank-apple so all other views remain untouched.
+   ========================================================= */
+.bank-apple {
+  --ba-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Helvetica Neue", sans-serif;
+  --ba-ink: #1d1d1f;
+  --ba-ink-2: #6e6e73;
+  --ba-ink-3: #86868b;
+  --ba-accent: #b85a2d;
+  --ba-accent-hover: #a14d24;
+  --ba-accent-soft: rgba(184, 90, 45, 0.11);
+  --ba-surface: rgba(255, 253, 249, 0.78);
+  --ba-surface-hover: rgba(255, 253, 249, 0.96);
+  --ba-field-bg: rgba(60, 45, 30, 0.045);
+  --ba-field-hover: rgba(60, 45, 30, 0.075);
+  --ba-hairline: rgba(60, 45, 30, 0.08);
+  --ba-shadow: 0 1px 1px rgba(44, 36, 30, 0.03), 0 8px 28px rgba(44, 36, 30, 0.06);
+  font-family: var(--ba-font);
+  color: var(--ba-ink);
+  max-width: 1120px;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] .bank-apple {
+  --ba-ink: #f5f5f7;
+  --ba-ink-2: #a1a1a6;
+  --ba-ink-3: #8e8e93;
+  --ba-accent: #e08a5a;
+  --ba-accent-hover: #ea9b6e;
+  --ba-accent-soft: rgba(224, 138, 90, 0.16);
+  --ba-surface: rgba(255, 255, 255, 0.045);
+  --ba-surface-hover: rgba(255, 255, 255, 0.075);
+  --ba-field-bg: rgba(255, 255, 255, 0.065);
+  --ba-field-hover: rgba(255, 255, 255, 0.1);
+  --ba-hairline: rgba(255, 255, 255, 0.08);
+  --ba-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bank-apple .ba-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.bank-apple .ba-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 2px 24px;
+}
+.bank-apple .ba-header-main { min-width: 0; }
+.bank-apple .ba-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ba-accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.bank-apple .ba-title {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--ba-ink);
+  word-break: keep-all;
+}
+.bank-apple .ba-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ba-ink-2);
+  margin-top: 6px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.bank-apple .ba-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons & text links */
+.bank-apple .ba-pill {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 10px 20px;
+  border-radius: 980px;
+  border: none;
+  background: var(--ba-surface);
+  color: var(--ba-ink);
+  box-shadow: 0 0 0 1px var(--ba-hairline) inset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.bank-apple .ba-pill-sm {
+  font-size: 13.5px;
+  padding: 8px 16px;
+}
+.bank-apple .ba-pill:hover:not(:disabled) {
+  background: var(--ba-surface-hover);
+  box-shadow: 0 0 0 1px var(--ba-hairline) inset, var(--ba-shadow);
+}
+.bank-apple .ba-pill:active:not(:disabled) { transform: scale(0.98); }
+.bank-apple .ba-pill:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.bank-apple .ba-pill-primary {
+  background: var(--ba-accent);
+  color: #fff;
+  box-shadow: none;
+}
+.bank-apple .ba-pill-primary:hover:not(:disabled) {
+  background: var(--ba-accent-hover);
+  box-shadow: none;
+}
+.bank-apple .ba-link {
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ba-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bank-apple .ba-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bank-apple .ba-link:disabled {
+  color: var(--ba-ink-3);
+  cursor: not-allowed;
+}
+.bank-apple .ba-link-strong { font-weight: 600; }
+.bank-apple .ba-pill:focus-visible,
+.bank-apple .ba-link:focus-visible,
+.bank-apple .ba-adv-toggle:focus-visible,
+.bank-apple .chip:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ba-accent) 40%, transparent);
+  outline-offset: 2px;
+}
+
+/* Glass Filter Card */
+.bank-apple .filter-panel.ba-filter-card {
+  background: var(--ba-surface);
+  border: none;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--ba-hairline) inset, var(--ba-shadow);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+/* Spotlight Search */
+.bank-apple .ba-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.bank-apple .ba-search-icon {
+  position: absolute;
+  left: 15px;
+  color: var(--ba-ink-3);
+  pointer-events: none;
+}
+.bank-apple .ba-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 42px;
+  border-radius: 14px;
+  border: none;
+  background: var(--ba-field-bg);
+  color: var(--ba-ink);
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.bank-apple .ba-search-input::placeholder { color: var(--ba-ink-3); }
+.bank-apple .ba-search-input:hover { background: var(--ba-field-hover); }
+.bank-apple .ba-search-input:focus {
+  background: var(--ba-surface-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ba-accent) 26%, transparent);
+}
+
+/* Select Controls */
+.bank-apple .filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.bank-apple .field {
+  min-width: 0;
+  gap: 5px;
+}
+.bank-apple .field label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ba-ink-3);
+  letter-spacing: -0.005em;
+  padding-left: 2px;
+}
+.bank-apple .select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 30px 9px 12px;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--ba-field-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2386868b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
+  color: var(--ba-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.bank-apple .select:hover { background-color: var(--ba-field-hover); }
+.bank-apple .select:focus {
+  background-color: var(--ba-surface-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ba-accent) 26%, transparent);
+}
+.bank-apple .select option {
+  background: #fffdf9;
+  color: #1d1d1f;
+}
+[data-theme="dark"] .bank-apple .select option {
+  background: #26201b;
+  color: #f5f5f7;
+}
+
+/* Collapsible Advanced Filters & Concepts */
+.bank-apple .ba-adv-bar {
+  border-top: 1px solid var(--ba-hairline);
+  padding-top: 10px;
+}
+.bank-apple .ba-adv-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  color: var(--ba-ink-2);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.bank-apple .ba-adv-toggle:hover { color: var(--ba-ink); }
+.bank-apple .ba-adv-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.bank-apple .ba-adv-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--ba-accent);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.bank-apple .ba-adv-summary {
+  font-size: 12.5px;
+  color: var(--ba-ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bank-apple .ba-chevron {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ba-ink-3);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+.bank-apple .ba-chevron.open { transform: rotate(180deg) translateY(-1px); }
+
+.bank-apple .ba-advanced[hidden] { display: none !important; }
+.bank-apple .ba-advanced {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+}
+.bank-apple .ba-concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+.bank-apple .ba-concepts-head {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ba-ink-3);
+  padding-left: 2px;
+}
+.bank-apple .chip-group { gap: 7px; }
+.bank-apple .chip {
+  font-family: inherit;
+  border-radius: 980px;
+  border: none;
+  background: var(--ba-field-bg);
+  color: var(--ba-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 13px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.bank-apple .chip:hover {
+  background: var(--ba-field-hover);
+  color: var(--ba-ink);
+}
+.bank-apple .chip.selected {
+  background: var(--ba-accent);
+  color: #fff;
+}
+.bank-apple .chip-count {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* Result Toolbar */
+.bank-apple .bank-toolbar {
+  padding: 0 4px;
+  margin-bottom: 12px;
+}
+.bank-apple .ba-result-count {
+  font-size: 13.5px;
+  color: var(--ba-ink-2);
+  letter-spacing: -0.01em;
+}
+.bank-apple .ba-result-count strong {
+  color: var(--ba-ink);
+  font-weight: 600;
+}
+.bank-apple .ba-range { color: var(--ba-ink-3); }
+
+/* Empty State */
+.bank-apple .ba-empty {
+  background: var(--ba-surface);
+  border: none;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--ba-hairline) inset, var(--ba-shadow);
+  padding: 44px 24px;
+}
+.bank-apple .ba-empty h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ba-ink);
+}
+.bank-apple .ba-empty p { color: var(--ba-ink-2); }
+.bank-apple .ba-empty .ba-pill { margin-top: 14px; }
+
+/* Inset Grouped Question List */
+.bank-apple .q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--ba-surface);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--ba-hairline) inset, var(--ba-shadow);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  overflow: hidden;
+}
+.bank-apple .q-row {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 20px 24px;
+  gap: 18px;
+  transition: background 0.16s ease;
+}
+.bank-apple .q-row + .q-row {
+  border-top: 1px solid var(--ba-hairline);
+}
+.bank-apple .q-row:hover {
+  background: var(--ba-surface-hover);
+  border-color: transparent;
+  box-shadow: none;
+}
+.bank-apple .q-row:focus-visible {
+  outline: 2px solid var(--ba-accent);
+  outline-offset: -2px;
+}
+.bank-apple .q-row-meta {
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.bank-apple .ba-meta-subj {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 980px;
+  background: var(--ba-accent-soft);
+  color: var(--ba-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bank-apple .ba-meta-info {
+  font-size: 12.5px;
+  color: var(--ba-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.bank-apple .badge {
+  border-radius: 980px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: none;
+}
+.bank-apple .q-row-stem {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.58;
+  letter-spacing: -0.015em;
+  color: var(--ba-ink);
+  word-break: keep-all;
+}
+.bank-apple .q-row-tags {
+  gap: 6px;
+  margin-top: 10px;
+}
+.bank-apple .concept-tag {
+  border-radius: 980px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  background: var(--ba-field-bg);
+  color: var(--ba-ink-3);
+}
+.bank-apple .q-row-right {
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+}
+.bank-apple .ba-row-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  align-items: center;
+}
+
+/* Pagination */
+.bank-apple .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.bank-apple .ba-page-num {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ba-ink-2);
+  min-width: 56px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bank-apple .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .bank-apple .ba-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 2px 18px;
+    gap: 14px;
+  }
+  .bank-apple .ba-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .bank-apple .filter-panel.ba-filter-card {
+    padding: 16px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+  .bank-apple .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bank-apple .q-list { border-radius: 18px; }
+  .bank-apple .q-row {
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+  }
+  .bank-apple .q-row-right {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    align-self: auto;
+  }
+  .bank-apple .ba-row-status { justify-content: flex-start; }
+  .bank-apple .ba-empty { border-radius: 18px; }
+}
+@media (max-width: 420px) {
+  .bank-apple .filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bank-apple * { transition: none !important; }
+}
+
 
 /* ==========================================================================
    Client-Side AES-256-GCM Lock Screen (Encrypted GitHub Pages)
@@ -4005,6 +4569,7 @@ p { margin: 0; }
      */
 
     const PAGE_SIZE = 25;
+    let advancedOpen = false;
 
     function getFilteredBankQuestions() {
       const f = store.bankFilters;
@@ -4085,21 +4650,59 @@ p { margin: 0; }
         .sort((a, b) => b[1] - a[1])
         .slice(0, 10);
 
-      container.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h1>기출문제 은행</h1>
-            <p>과목 · 연도 · 시험 유형 · 세부 단원 · 질환/개념 · 풀이·검증 상태를 조합해 정밀 검색합니다</p>
-          </div>
-          <div class="page-actions">
-            <button id="bank-reset-filters" class="btn btn-secondary">필터 초기화</button>
-            <button id="bank-start-seq" class="btn btn-secondary" ${filtered.length === 0 ? "disabled" : ""}>검색 결과 순서대로 풀기 (${filtered.length})</button>
-            <button id="bank-start-rand" class="btn btn-primary" ${filtered.filter((q) => !q.image_missing_unsolvable).length === 0 ? "disabled" : ""}>검색 결과 랜덤 풀기</button>
-          </div>
-        </div>
+      const solvedLabels = { unsolved: "미풀이", solved: "풀이 완료" };
+      const corrLabels = {
+        first_correct: "최초 정답",
+        first_wrong: "최초 오답",
+        ever_wrong: "오답 이력",
+        latest_wrong: "최근 오답",
+      };
+      const verLabels = {
+        verified: "검증 완료",
+        explained: "해설 작성됨",
+        unwritten: "해설 미작성",
+        needs_review: "정답 검증 필요",
+        guideline_diff: "가이드라인 차이",
+        image_missing: "이미지 누락",
+      };
+      const advSummaryParts = [
+        f.solved !== "all" ? solvedLabels[f.solved] : "",
+        f.correctness !== "all" ? corrLabels[f.correctness] : "",
+        f.bookmarked !== "all" ? "북마크" : "",
+        f.verification !== "all" ? verLabels[f.verification] : "",
+      ].filter(Boolean);
+      const activeAdvCount = advSummaryParts.length;
+      const activeAllCount = activeAdvCount
+        + [f.subject, f.year, f.examType, f.subtopic].filter((v) => v !== "all").length
+        + (f.query.trim() ? 1 : 0);
+      const isAdvExpanded = advancedOpen;
 
-        <section class="filter-panel" aria-label="기출문제 다중 조건 필터">
-          <div class="filter-row">
+      container.innerHTML = `
+       <div class="bank-apple">
+        <header class="ba-header">
+          <div class="ba-header-main">
+            <p class="ba-eyebrow">MedDeck 본2</p>
+            <h1 class="ba-title">기출문제 은행</h1>
+            <p class="ba-subtitle">과목 · 연도 · 단원 · 개념으로 원하는 기출문제를 찾아 바로 풀어보세요.</p>
+          </div>
+          <div class="ba-actions">
+            <button id="bank-start-rand" class="ba-pill ba-pill-primary" ${filtered.filter((q) => !q.image_missing_unsolvable).length === 0 ? "disabled" : ""}>검색 결과 랜덤 풀기</button>
+            <button id="bank-start-seq" class="ba-pill" ${filtered.length === 0 ? "disabled" : ""}>순서대로 풀기 (${filtered.length})</button>
+            <button id="bank-reset-filters" class="ba-link">필터 초기화${activeAllCount > 0 ? ` (${activeAllCount})` : ""}</button>
+          </div>
+        </header>
+
+        <section class="filter-panel ba-filter-card" aria-label="기출문제 다중 조건 필터">
+          <div class="ba-search-wrap">
+            <label for="bf-query" class="ba-sr-only">관련 질환 · 의학 개념 · 지문 키워드 검색</label>
+            <svg class="ba-search-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="6"></circle>
+              <path d="M13.5 13.5L17 17"></path>
+            </svg>
+            <input id="bf-query" class="input ba-search-input" type="search" placeholder="질환, 의학 개념, 지문 키워드, 문항번호 검색 (예: 심방세동, SLE, IgA)..." value="${esc(f.query)}" />
+          </div>
+
+          <div class="filter-row ba-primary-filters">
             <div class="field">
               <label for="bf-subject">과목</label>
               <select id="bf-subject" class="select">
@@ -4130,74 +4733,85 @@ p { margin: 0; }
             </div>
           </div>
 
-          <div class="filter-row">
-            <div class="field">
-              <label for="bf-solved">풀이 여부</label>
-              <select id="bf-solved" class="select">
-                <option value="all" ${f.solved === "all" ? "selected" : ""}>전체</option>
-                <option value="unsolved" ${f.solved === "unsolved" ? "selected" : ""}>미풀이 문항만</option>
-                <option value="solved" ${f.solved === "solved" ? "selected" : ""}>풀이 완료 문항만</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="bf-correctness">정답 · 오답 여부</label>
-              <select id="bf-correctness" class="select">
-                <option value="all" ${f.correctness === "all" ? "selected" : ""}>전체</option>
-                <option value="first_correct" ${f.correctness === "first_correct" ? "selected" : ""}>최초 풀이 정답</option>
-                <option value="first_wrong" ${f.correctness === "first_wrong" ? "selected" : ""}>최초 풀이 오답</option>
-                <option value="ever_wrong" ${f.correctness === "ever_wrong" ? "selected" : ""}>오답 이력 있음</option>
-                <option value="latest_wrong" ${f.correctness === "latest_wrong" ? "selected" : ""}>최근 풀이 오답 (미극복)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="bf-bookmarked">북마크 여부</label>
-              <select id="bf-bookmarked" class="select">
-                <option value="all" ${f.bookmarked === "all" ? "selected" : ""}>전체</option>
-                <option value="only" ${f.bookmarked === "only" ? "selected" : ""}>북마크한 문항만</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="bf-verification">해설 · 검증 상태</label>
-              <select id="bf-verification" class="select">
-                <option value="all" ${f.verification === "all" ? "selected" : ""}>전체</option>
-                <option value="verified" ${f.verification === "verified" ? "selected" : ""}>정답·해설 검증 완료</option>
-                <option value="explained" ${f.verification === "explained" ? "selected" : ""}>해설 작성됨</option>
-                <option value="unwritten" ${f.verification === "unwritten" ? "selected" : ""}>해설 미작성</option>
-                <option value="needs_review" ${f.verification === "needs_review" ? "selected" : ""}>정답 검증 필요</option>
-                <option value="guideline_diff" ${f.verification === "guideline_diff" ? "selected" : ""}>교내·임상 가이드라인 차이</option>
-                <option value="image_missing" ${f.verification === "image_missing" ? "selected" : ""}>이미지 누락 (랜덤 제외)</option>
-              </select>
+          <div class="ba-adv-bar">
+            <button type="button" id="bank-toggle-advanced" class="ba-adv-toggle" aria-expanded="${isAdvExpanded}" aria-controls="bank-advanced-panel">
+              <span class="ba-adv-toggle-left">
+                <span>세부 필터 · 주요 개념</span>
+                ${activeAdvCount > 0 ? `<span class="ba-adv-count">${activeAdvCount}</span>` : ""}
+                ${!isAdvExpanded && advSummaryParts.length > 0 ? `<span class="ba-adv-summary">${esc(advSummaryParts.join(" · "))}</span>` : ""}
+              </span>
+              <span class="ba-chevron ${isAdvExpanded ? "open" : ""}" aria-hidden="true">⌄</span>
+            </button>
+
+            <div id="bank-advanced-panel" class="ba-advanced" ${isAdvExpanded ? "" : "hidden"}>
+              <div class="filter-row ba-secondary-filters">
+                <div class="field">
+                  <label for="bf-solved">풀이 여부</label>
+                  <select id="bf-solved" class="select">
+                    <option value="all" ${f.solved === "all" ? "selected" : ""}>전체</option>
+                    <option value="unsolved" ${f.solved === "unsolved" ? "selected" : ""}>미풀이 문항만</option>
+                    <option value="solved" ${f.solved === "solved" ? "selected" : ""}>풀이 완료 문항만</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bf-correctness">정답 · 오답 여부</label>
+                  <select id="bf-correctness" class="select">
+                    <option value="all" ${f.correctness === "all" ? "selected" : ""}>전체</option>
+                    <option value="first_correct" ${f.correctness === "first_correct" ? "selected" : ""}>최초 풀이 정답</option>
+                    <option value="first_wrong" ${f.correctness === "first_wrong" ? "selected" : ""}>최초 풀이 오답</option>
+                    <option value="ever_wrong" ${f.correctness === "ever_wrong" ? "selected" : ""}>오답 이력 있음</option>
+                    <option value="latest_wrong" ${f.correctness === "latest_wrong" ? "selected" : ""}>최근 풀이 오답 (미극복)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bf-bookmarked">북마크 여부</label>
+                  <select id="bf-bookmarked" class="select">
+                    <option value="all" ${f.bookmarked === "all" ? "selected" : ""}>전체</option>
+                    <option value="only" ${f.bookmarked === "only" ? "selected" : ""}>북마크한 문항만</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bf-verification">해설 · 검증 상태</label>
+                  <select id="bf-verification" class="select">
+                    <option value="all" ${f.verification === "all" ? "selected" : ""}>전체</option>
+                    <option value="verified" ${f.verification === "verified" ? "selected" : ""}>정답·해설 검증 완료</option>
+                    <option value="explained" ${f.verification === "explained" ? "selected" : ""}>해설 작성됨</option>
+                    <option value="unwritten" ${f.verification === "unwritten" ? "selected" : ""}>해설 미작성</option>
+                    <option value="needs_review" ${f.verification === "needs_review" ? "selected" : ""}>정답 검증 필요</option>
+                    <option value="guideline_diff" ${f.verification === "guideline_diff" ? "selected" : ""}>교내·임상 가이드라인 차이</option>
+                    <option value="image_missing" ${f.verification === "image_missing" ? "selected" : ""}>이미지 누락 (랜덤 제외)</option>
+                  </select>
+                </div>
+              </div>
+
+              ${topConcepts.length > 0 ? `
+                <div class="ba-concepts">
+                  <div class="ba-concepts-head">주요 출제 개념</div>
+                  <div class="chip-group" aria-label="주요 출제 개념 빠른 필터">
+                    ${topConcepts.map(([c, cnt]) => `
+                      <button type="button" class="chip bank-concept-chip ${f.query === c ? "selected" : ""}" data-concept="${esc(c)}">
+                        ${esc(c)} <span class="chip-count">${cnt}</span>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
             </div>
           </div>
-
-          <div class="field">
-            <label for="bf-query">관련 질환 · 의학 개념 · 지문 키워드 검색</label>
-            <input id="bf-query" class="input" type="search" placeholder="예: 심방세동, SLE, IgA, 산염기, preeclampsia, 문항번호..." value="${esc(f.query)}" />
-          </div>
-
-          ${topConcepts.length > 0 ? `
-            <div class="chip-group" aria-label="주요 출제 개념 빠른 필터">
-              ${topConcepts.map(([c, cnt]) => `
-                <button type="button" class="chip bank-concept-chip ${f.query === c ? "selected" : ""}" data-concept="${esc(c)}">
-                  ${esc(c)} <span class="chip-count">${cnt}</span>
-                </button>
-              `).join("")}
-            </div>
-          ` : ""}
         </section>
 
         <div class="bank-toolbar">
-          <div style="font-size:14px;color:var(--text-secondary);">
-            총 <strong class="tabular" style="color:var(--text-primary);">${filtered.length}</strong>문항 검색됨
-            ${filtered.length > PAGE_SIZE ? `(${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} 표시 중)` : ""}
+          <div class="ba-result-count">
+            총 <strong class="tabular">${filtered.length}</strong>문항
+            ${filtered.length > PAGE_SIZE ? `<span class="ba-range">· ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} 표시</span>` : ""}
           </div>
         </div>
 
         ${filtered.length === 0 ? `
-          <div class="empty-state">
+          <div class="empty-state ba-empty">
             <h3>조건에 해당하는 기출문제가 없습니다</h3>
             <p>적용된 필터 조건이 너무 좁거나 아직 풀이·북마크 기록이 없을 수 있습니다. 일부 조건을 해제해 보세요.</p>
-            <button id="bank-empty-reset" class="btn btn-sm btn-primary">모든 필터 초기화</button>
+            <button id="bank-empty-reset" class="ba-pill ba-pill-primary">모든 필터 초기화</button>
           </div>
         ` : `
           <div class="q-list">
@@ -4210,9 +4824,8 @@ p { margin: 0; }
                 <article class="q-row" data-qid="${esc(q.id)}" tabindex="0" role="button">
                   <div class="q-row-main">
                     <div class="q-row-meta">
-                      <span class="badge badge-navy">${esc(q.subject)}</span>
-                      <span class="badge badge-neutral">${q.year} · ${esc(q.exam_type)}${q.division && q.division !== "공통" ? ` (${esc(q.division)})` : ""} · #${esc(q.original_number)}</span>
-                      <span class="badge badge-neutral">${esc(q.subtopic)}</span>
+                      <span class="ba-meta-subj">${esc(q.subject)}</span>
+                      <span class="ba-meta-info">${q.year} · ${esc(q.exam_type)}${q.division && q.division !== "공통" ? ` (${esc(q.division)})` : ""} · #${esc(q.original_number)} · ${esc(q.subtopic)}</span>
                       ${q.images?.length ? `<span class="badge badge-info">이미지 ${q.images.length}</span>` : ""}
                       ${q.question_type === "multi" ? `<span class="badge badge-info">복수선택</span>` : ""}
                       ${q.repeat_history?.length ? `<span class="badge badge-neutral">반복출제 ${q.repeat_history.length + 1}회</span>` : ""}
@@ -4228,7 +4841,7 @@ p { margin: 0; }
                     ` : ""}
                   </div>
                   <div class="q-row-right">
-                    <div style="display:flex;gap:5px;align-items:center;">
+                    <div class="ba-row-status">
                       ${isBm ? `<span class="badge badge-warn">★ 북마크</span>` : ""}
                       ${st ? `
                         <span class="badge ${st.latestCorrect ? "badge-correct" : "badge-wrong"}">
@@ -4236,7 +4849,7 @@ p { margin: 0; }
                         </span>
                       ` : `<span class="badge badge-neutral">미풀이</span>`}
                     </div>
-                    <button class="btn btn-sm btn-secondary bank-open-btn" data-qid="${esc(q.id)}">문제 풀기</button>
+                    <button type="button" class="ba-link ba-link-strong bank-open-btn" data-qid="${esc(q.id)}">문제 풀기 ›</button>
                   </div>
                 </article>
               `;
@@ -4245,13 +4858,19 @@ p { margin: 0; }
 
           ${totalPages > 1 ? `
             <div class="pagination">
-              <button id="bank-prev-page" class="btn btn-sm btn-secondary" ${f.page <= 1 ? "disabled" : ""}>← 이전</button>
-              <span class="tabular" style="font-size:13.5px;color:var(--text-secondary);">${f.page} / ${totalPages} 페이지</span>
-              <button id="bank-next-page" class="btn btn-sm btn-secondary" ${f.page >= totalPages ? "disabled" : ""}>다음 →</button>
+              <button id="bank-prev-page" class="ba-pill ba-pill-sm" ${f.page <= 1 ? "disabled" : ""}>‹ 이전</button>
+              <span class="tabular ba-page-num">${f.page} / ${totalPages}</span>
+              <button id="bank-next-page" class="ba-pill ba-pill-sm" ${f.page >= totalPages ? "disabled" : ""}>다음 ›</button>
             </div>
           ` : ""}
         `}
+       </div>
       `;
+
+      container.querySelector("#bank-toggle-advanced")?.addEventListener("click", () => {
+        advancedOpen = !advancedOpen;
+        notify();
+      });
 
       // Bind filter inputs
       const bindSelect = (id, key, resetSubtopic = false) => {
@@ -7348,7 +7967,7 @@ p { margin: 0; }
   }
 
 
-  const DATA_ENC_URL = "./data.enc?v=7a53484aa6";
+  const DATA_ENC_URL = "./data.enc?v=828f081b71";
   const DEVICE_KEY_STORAGE = "meddeck_y2_device_key_v1";
   let cachedEncBytes = null;
 
