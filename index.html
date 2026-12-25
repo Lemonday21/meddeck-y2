@@ -1730,6 +1730,284 @@ p { margin: 0; }
 }
 
 
+/* =========================================================
+   Home (first screen) — minimal, Apple-like. Scoped to .dash-apple
+   so other views are untouched.
+   ========================================================= */
+.dash-apple {
+  --da-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Helvetica Neue", sans-serif;
+  --da-ink: #1d1d1f;
+  --da-ink-2: #6e6e73;
+  --da-ink-3: #86868b;
+  --da-accent: #b85a2d;
+  --da-accent-hover: #a14d24;
+  --da-surface: rgba(255, 253, 249, 0.78);
+  --da-hairline: rgba(60, 45, 30, 0.08);
+  --da-shadow: 0 1px 1px rgba(44, 36, 30, 0.03), 0 8px 28px rgba(44, 36, 30, 0.06);
+  --da-track: rgba(60, 45, 30, 0.08);
+  font-family: var(--da-font);
+  color: var(--da-ink);
+  max-width: 1120px;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="dark"] .dash-apple {
+  --da-ink: #f5f5f7;
+  --da-ink-2: #a1a1a6;
+  --da-ink-3: #8e8e93;
+  --da-accent: #e08a5a;
+  --da-accent-hover: #ea9b6e;
+  --da-surface: rgba(255, 255, 255, 0.045);
+  --da-hairline: rgba(255, 255, 255, 0.08);
+  --da-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --da-track: rgba(255, 255, 255, 0.1);
+}
+
+/* Hero */
+.dash-apple .da-hero {
+  text-align: center;
+  padding: 56px 16px 44px;
+}
+.dash-apple .da-eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--da-accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.dash-apple .da-title {
+  font-size: clamp(36px, 5.6vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
+  color: var(--da-ink);
+}
+.dash-apple .da-subtitle {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 400;
+  color: var(--da-ink-2);
+  margin: 16px auto 0;
+  max-width: 560px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.dash-apple .da-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+.dash-apple .da-pill {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 11px 22px;
+  border-radius: 980px;
+  border: none;
+  background: var(--da-surface);
+  color: var(--da-ink);
+  box-shadow: 0 0 0 1px var(--da-hairline) inset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dash-apple .da-pill:hover { background: var(--bg-surface); box-shadow: 0 0 0 1px var(--da-hairline) inset, var(--da-shadow); }
+.dash-apple .da-pill:active { transform: scale(0.98); }
+.dash-apple .da-pill-primary {
+  background: var(--da-accent);
+  color: #fff;
+  box-shadow: none;
+}
+.dash-apple .da-pill-primary:hover { background: var(--da-accent-hover); box-shadow: none; }
+.dash-apple .da-pill:focus-visible,
+.dash-apple .da-link:focus-visible { outline: 3px solid color-mix(in srgb, var(--da-accent) 40%, transparent); outline-offset: 2px; }
+.dash-apple .da-count {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--da-accent);
+  color: #fff;
+}
+.dash-apple .da-ring-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+.dash-apple .da-progress-line {
+  width: min(320px, 70%);
+  height: 4px;
+  border-radius: 99px;
+  background: var(--da-track);
+  overflow: hidden;
+}
+.dash-apple .da-progress-line span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--da-accent);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dash-apple .da-progress-text { font-size: 13px; color: var(--da-ink-3); font-variant-numeric: tabular-nums; }
+
+/* Text links (Apple "Learn more ›") */
+.dash-apple .da-link {
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--da-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dash-apple .da-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.dash-apple .da-link:disabled { color: var(--da-ink-3); cursor: not-allowed; }
+.dash-apple .da-link-strong { font-weight: 600; }
+
+/* Notices */
+.dash-apple .da-notices {
+  display: grid;
+  gap: 10px;
+  margin: 0 auto 28px;
+  max-width: 720px;
+}
+.dash-apple .da-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--da-surface);
+  box-shadow: 0 0 0 1px var(--da-hairline) inset;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+.dash-apple .da-notice-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dash-apple .da-notice-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-apple .da-notice-sub { font-size: 13px; color: var(--da-ink-3); }
+
+/* KPI — one quiet glass strip */
+.dash-apple .kpi-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 28px;
+  background: var(--da-surface);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--da-hairline) inset, var(--da-shadow);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  overflow: hidden;
+}
+.dash-apple .kpi-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 26px 18px 22px;
+  text-align: center;
+  position: relative;
+}
+.dash-apple .kpi-card + .kpi-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 24%; bottom: 24%;
+  width: 1px;
+  background: var(--da-hairline);
+}
+.dash-apple .kpi-value {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 0;
+  color: var(--da-ink);
+}
+.dash-apple .kpi-label { font-size: 13px; font-weight: 500; color: var(--da-ink-2); margin-top: 8px; }
+.dash-apple .kpi-sub { font-size: 12px; color: var(--da-ink-3); margin-top: 2px; }
+
+/* Panels */
+.dash-apple .dashboard-layout { gap: 24px; }
+.dash-apple .card {
+  background: var(--da-surface);
+  border: none;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--da-hairline) inset, var(--da-shadow);
+  padding: 26px;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+.dash-apple .card-header { margin-bottom: 18px; align-items: flex-end; }
+.dash-apple .card-title { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; color: var(--da-ink); }
+.dash-apple .card-sub { font-size: 13px; color: var(--da-ink-3); margin-top: 2px; }
+
+/* Subject tiles */
+.dash-apple .subject-grid { gap: 12px; }
+.dash-apple .subject-card {
+  background: var(--bg-surface);
+  border: none;
+  border-radius: 18px;
+  padding: 18px 18px 14px;
+  gap: 10px;
+  box-shadow: 0 0 0 1px var(--da-hairline) inset;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+.dash-apple .subject-card:hover {
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--da-hairline) inset, var(--da-shadow);
+}
+.dash-apple .subject-card-top { align-items: baseline; }
+.dash-apple .subject-name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--da-ink); }
+.dash-apple .da-subj-pct { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--da-ink); font-variant-numeric: tabular-nums; }
+.dash-apple .da-subj-pct small { font-size: 13px; font-weight: 500; color: var(--da-ink-3); margin-left: 1px; }
+.dash-apple .progress-track { height: 4px; background: var(--da-track); }
+.dash-apple .progress-fill { background: var(--da-accent); }
+.dash-apple .da-subj-meta { font-size: 12.5px; color: var(--da-ink-3); font-variant-numeric: tabular-nums; }
+.dash-apple .subject-card-actions { display: flex; gap: 14px; margin-top: 2px; }
+
+/* Recent activity */
+.dash-apple .activity-item { border-radius: 14px; }
+.dash-apple .empty-state h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.dash-apple .empty-state p { color: var(--da-ink-2); }
+.dash-apple .empty-state .da-pill { margin-top: 14px; }
+
+@media (max-width: 1024px) {
+  .dash-apple .da-hero { padding: 40px 12px 34px; }
+  .dash-apple .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dash-apple .kpi-value { font-size: 28px; }
+}
+@media (max-width: 768px) {
+  .dash-apple .da-hero { padding: 28px 4px 26px; }
+  .dash-apple .da-actions { gap: 8px; margin-top: 22px; }
+  .dash-apple .da-pill { font-size: 14px; padding: 10px 18px; }
+  .dash-apple .da-pill-primary { width: 100%; justify-content: center; }
+  .dash-apple .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-radius: 18px; }
+  .dash-apple .kpi-card { padding: 18px 8px 16px; }
+  .dash-apple .kpi-card:nth-child(4)::before { display: none; }
+  .dash-apple .kpi-card:nth-child(n+4) { border-top: 1px solid var(--da-hairline); }
+  .dash-apple .kpi-value { font-size: 24px; }
+  .dash-apple .card { padding: 20px 16px; border-radius: 18px; }
+  .dash-apple .card-title { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-apple * { transition: none !important; }
+}
+.dash-apple .da-notices { grid-template-columns: minmax(0, 1fr); }
+.dash-apple .da-notice { min-width: 0; }
+.dash-apple .da-notice-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-apple .da-notice .da-link { flex-shrink: 0; }
+.dash-apple .da-title, .dash-apple .da-subtitle, .dash-apple .da-notice-title { word-break: keep-all; }
+
 
 /* ==========================================================================
    Client-Side AES-256-GCM Lock Screen (Encrypted GitHub Pages)
@@ -3504,68 +3782,69 @@ p { margin: 0; }
       const dueCount = stats.reviewQueue?.dueCount || 0;
 
       container.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h1>본과 2학년 기출문제 학습 대시보드</h1>
-            <p>교내시험 · KMLE 대비 8개 과목 실제 기출문제 기반 학습 현황</p>
+       <div class="dash-apple">
+        <header class="da-hero">
+          <p class="da-eyebrow">MedDeck 본2</p>
+          <h1 class="da-title">오늘도, 한 문제씩.</h1>
+          <p class="da-subtitle">8개 과목 · ${stats.totalQuestions}개의 실제 기출문제로 교내시험과 KMLE를 준비하세요.</p>
+          <div class="da-actions">
+            <button id="dash-random-btn" class="da-pill da-pill-primary">랜덤 문제 풀이 시작</button>
+            ${hasResume ? `<button id="dash-resume-btn" class="da-pill">학습 이어하기</button>` : ""}
+            <button id="dash-review-btn" class="da-pill">간격 반복 복습${dueCount > 0 ? ` <span class="da-count">${dueCount}</span>` : ""}</button>
+            <button id="dash-exam-btn" class="da-pill">모의고사 실전</button>
           </div>
-          <div class="page-actions">
-            ${hasResume ? `<button id="dash-resume-btn" class="btn btn-secondary">학습 이어하기</button>` : ""}
-            <button id="dash-review-btn" class="btn btn-secondary">간격 반복 복습${dueCount > 0 ? ` (${dueCount})` : ""}</button>
-            <button id="dash-exam-btn" class="btn btn-secondary">모의고사 실전</button>
-            <button id="dash-random-btn" class="btn btn-primary">랜덤 문제 풀이 시작</button>
+          <div class="da-ring-row" aria-label="전체 진도 ${overallProgress}%">
+            <div class="da-progress-line"><span style="width:${overallProgress}%"></span></div>
+            <span class="da-progress-text">전체 진도 ${overallProgress}% · ${stats.totalSolvedUnique}/${stats.totalQuestions}</span>
           </div>
-        </div>
+        </header>
 
+        ${hasResume || dueCount > 0 ? `<div class="da-notices">` : ""}
         ${hasResume ? `
-          <div class="resume-banner">
-            <div class="resume-banner-info">
-              <h3>최근 학습 세션 이어하기 · ${esc(lastSession.title || "학습 세션")}</h3>
-              <p>
-                진행 위치: ${(lastSession.cursor || 0) + 1}번째 문항
-                (세션 내 ${Object.keys(lastSession.submissions || {}).length}문항 제출 완료)
-                · 마지막 저장 ${esc(formatDateTime(lastSession.updatedAt))}
-              </p>
+          <div class="da-notice">
+            <div class="da-notice-info">
+              <span class="da-notice-title">이어서 풀기 · ${esc(lastSession.title || "학습 세션")}</span>
+              <span class="da-notice-sub">${(lastSession.cursor || 0) + 1}번째 문항 · ${Object.keys(lastSession.submissions || {}).length}문항 제출 · ${esc(formatDateTime(lastSession.updatedAt))}</span>
             </div>
-            <button id="dash-resume-banner-btn" class="btn btn-sm btn-primary">이어서 풀기 →</button>
+            <button id="dash-resume-banner-btn" class="da-link">계속 ›</button>
           </div>
         ` : ""}
-
         ${dueCount > 0 ? `
-          <div class="info-banner" style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <div>
-              <strong>오늘 복습할 간격 반복 문항이 ${dueCount}개 있습니다.</strong>
-              (긴급 오답 ${stats.reviewQueue.urgentWrongCount} · 저확신/주기 도래 ${dueCount - stats.reviewQueue.urgentWrongCount})
+          <div class="da-notice">
+            <div class="da-notice-info">
+              <span class="da-notice-title">오늘 복습할 문항 ${dueCount}개</span>
+              <span class="da-notice-sub">긴급 오답 ${stats.reviewQueue.urgentWrongCount} · 저확신/주기 도래 ${dueCount - stats.reviewQueue.urgentWrongCount}</span>
             </div>
-            <button id="dash-start-due-btn" class="btn btn-sm btn-primary">오늘의 복습 시작 →</button>
+            <button id="dash-start-due-btn" class="da-link">복습 시작 ›</button>
           </div>
         ` : ""}
+        ${hasResume || dueCount > 0 ? `</div>` : ""}
 
         <section class="kpi-grid" aria-label="전체 학습 요약 지표">
           <div class="kpi-card">
-            <div class="kpi-label">전체 등록 기출</div>
-            <div class="kpi-value blue">${stats.totalQuestions}</div>
-            <div class="kpi-sub">8개 과목 · 풀이 완료 ${stats.totalSolvedUnique}문항 (${overallProgress}%)</div>
+            <div class="kpi-value">${stats.totalQuestions}</div>
+            <div class="kpi-label">등록 기출</div>
+            <div class="kpi-sub">풀이 완료 ${stats.totalSolvedUnique}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">전체 최초 풀이 정답률</div>
-            <div class="kpi-value ${stats.totalFirstAttempts > 0 ? "good" : ""}">${stats.firstAccuracyText}</div>
-            <div class="kpi-sub">${stats.totalFirstAttempts > 0 ? `최초 ${stats.totalFirstAttempts}회 중 ${stats.totalFirstCorrect}회 정답` : "아직 풀이 기록 없음"}</div>
+            <div class="kpi-value">${stats.firstAccuracyText}</div>
+            <div class="kpi-label">최초 정답률</div>
+            <div class="kpi-sub">${stats.totalFirstAttempts > 0 ? `${stats.totalFirstCorrect}/${stats.totalFirstAttempts}회` : "기록 없음"}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">재풀이 정답률</div>
             <div class="kpi-value">${stats.repeatAccuracyText}</div>
-            <div class="kpi-sub">${stats.totalRepeatAttempts > 0 ? `재풀이 ${stats.totalRepeatAttempts}회 중 ${stats.totalRepeatCorrect}회 정답` : "재풀이 기록 없음"}</div>
+            <div class="kpi-label">재풀이 정답률</div>
+            <div class="kpi-sub">${stats.totalRepeatAttempts > 0 ? `${stats.totalRepeatCorrect}/${stats.totalRepeatAttempts}회` : "기록 없음"}</div>
           </div>
           <div class="kpi-card">
+            <div class="kpi-value">${stats.everWrongCount}</div>
             <div class="kpi-label">오답 문제</div>
-            <div class="kpi-value ${stats.everWrongCount > 0 ? "bad" : ""}">${stats.everWrongCount}</div>
-            <div class="kpi-sub">미극복 ${stats.unresolvedWrongCount} · 저확신 정답 ${stats.lowConfCorrectCount}</div>
+            <div class="kpi-sub">미극복 ${stats.unresolvedWrongCount}</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">북마크 문제</div>
             <div class="kpi-value">${stats.bookmarkCount}</div>
-            <div class="kpi-sub">개인 메모 ${stats.notesCount}건 저장됨</div>
+            <div class="kpi-label">북마크</div>
+            <div class="kpi-sub">메모 ${stats.notesCount}건</div>
           </div>
         </section>
 
@@ -3573,38 +3852,27 @@ p { margin: 0; }
           <section class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">과목별 학습 현황 (8개 과목)</h2>
-                <p class="card-sub">과목별 등록 문항, 풀이 진도율 및 최초 풀이 정답률 (재풀이 별도 분리)</p>
+                <h2 class="card-title">과목</h2>
+                <p class="card-sub">진도와 최초 정답률</p>
               </div>
-              <button id="dash-go-bank" class="btn btn-sm btn-ghost">전체 문제은행 →</button>
+              <button id="dash-go-bank" class="da-link">전체 문제은행 ›</button>
             </div>
             <div class="subject-grid">
               ${stats.bySubject.map((s) => `
                 <article class="subject-card">
                   <div class="subject-card-top">
                     <span class="subject-name">${esc(s.name)}</span>
-                    <span class="subject-cat">${esc(s.category)} · ${s.total}문항</span>
+                    <span class="da-subj-pct">${s.progressPct}<small>%</small></span>
                   </div>
                   <div class="progress-track" aria-label="${esc(s.name)} 학습 진도율 ${s.progressPct}%">
-                    <div class="progress-fill ${s.progressPct >= 80 ? "good" : ""}" style="width:${s.progressPct}%"></div>
+                    <div class="progress-fill" style="width:${s.progressPct}%"></div>
                   </div>
-                  <div class="subject-metrics">
-                    <div>
-                      <span class="subject-metric-label">진도</span>
-                      <span class="subject-metric-val">${s.solved}/${s.total} (${s.progressPct}%)</span>
-                    </div>
-                    <div>
-                      <span class="subject-metric-label">최초 정답률</span>
-                      <span class="subject-metric-val">${s.firstAccuracyText}</span>
-                    </div>
-                    <div>
-                      <span class="subject-metric-label">오답/북마크</span>
-                      <span class="subject-metric-val">${s.wrongUnique} / ${s.bookmarkedCount}</span>
-                    </div>
+                  <div class="da-subj-meta">
+                    ${s.solved}/${s.total}문항 · 정답률 ${s.firstAccuracyText}${s.wrongUnique ? ` · 오답 ${s.wrongUnique}` : ""}
                   </div>
                   <div class="subject-card-actions">
-                    <button class="btn btn-sm btn-primary dash-subj-random" data-slug="${esc(s.slug)}" ${s.solvableTotal === 0 ? "disabled" : ""}>랜덤 풀기</button>
-                    <button class="btn btn-sm btn-secondary dash-subj-bank" data-slug="${esc(s.slug)}">문제 보기</button>
+                    <button class="da-link da-link-strong dash-subj-random" data-slug="${esc(s.slug)}" ${s.solvableTotal === 0 ? "disabled" : ""}>풀기 ›</button>
+                    <button class="da-link dash-subj-bank" data-slug="${esc(s.slug)}">문제 보기</button>
                   </div>
                 </article>
               `).join("")}
@@ -3614,17 +3882,17 @@ p { margin: 0; }
           <section class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">최근 학습 기록</h2>
-                <p class="card-sub">제출한 실제 풀이 이력이 최신순으로 기록됩니다</p>
+                <h2 class="card-title">최근 기록</h2>
+                <p class="card-sub">최신 풀이 순</p>
               </div>
-              <button id="dash-go-analytics" class="btn btn-sm btn-ghost">상세 분석 →</button>
+              <button id="dash-go-analytics" class="da-link">상세 분석 ›</button>
             </div>
 
             ${stats.recentAttempts.length === 0 ? `
               <div class="empty-state">
                 <h3>아직 풀이 기록이 없습니다</h3>
-                <p>좌측 과목 카드에서 바로 랜덤 풀이를 시작하거나, 기출문제 은행에서 원하는 연도·단원의 문제를 선택해 풀어보세요.</p>
-                <button id="dash-empty-start" class="btn btn-sm btn-primary">랜덤 10문제 시작하기</button>
+                <p>가볍게 10문제부터 시작해 보세요.</p>
+                <button id="dash-empty-start" class="da-pill da-pill-primary">랜덤 10문제 시작하기</button>
               </div>
             ` : `
               <div class="activity-list">
@@ -3654,6 +3922,7 @@ p { margin: 0; }
             `}
           </section>
         </div>
+       </div>
       `;
 
       // Event bindings
@@ -7079,7 +7348,7 @@ p { margin: 0; }
   }
 
 
-  const DATA_ENC_URL = "./data.enc?v=71d8ac29da";
+  const DATA_ENC_URL = "./data.enc?v=7a53484aa6";
   const DEVICE_KEY_STORAGE = "meddeck_y2_device_key_v1";
   let cachedEncBytes = null;
 
